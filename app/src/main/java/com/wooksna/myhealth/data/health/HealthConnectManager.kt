@@ -101,14 +101,25 @@ class HealthConnectManager(private val context: Context) {
         return records
     }
 
-    /** 오늘 걸음 수. 여러 앱이 같은 걸음을 기록해도 Health Connect가 중복을 걸러 합산한다. */
-    suspend fun totalSteps(start: Instant, end: Instant): Long? =
-        client.aggregate(
+    /**
+     * 오늘 걸음 수.
+     * 1순위: Health Connect 집계(여러 앱의 중복 걸음을 데이터 출처 우선순위로 걸러 합산).
+     * 집계가 비어 있으면(출처 앱이 우선순위 목록에 아직 없을 때 등) 원본 기록을 직접 읽어
+     * 앱별로 합산한 뒤 가장 큰 값을 쓴다 (여러 앱 합산 시 중복 방지).
+     */
+    suspend fun totalSteps(start: Instant, end: Instant): Long? {
+        val aggregated = client.aggregate(
             AggregateRequest(
                 metrics = setOf(StepsRecord.COUNT_TOTAL),
                 timeRangeFilter = TimeRangeFilter.between(start, end),
             )
         )[StepsRecord.COUNT_TOTAL]
+        if (aggregated != null && aggregated > 0) return aggregated
+        val perSource = readRecords(StepsRecord::class, start, end)
+            .groupBy { it.metadata.dataOrigin.packageName }
+            .mapValues { (_, records) -> records.sumOf { it.count } }
+        return perSource.values.maxOrNull() ?: aggregated
+    }
 
     data class HeartRateStats(val min: Long?, val max: Long?, val avg: Long?)
 
