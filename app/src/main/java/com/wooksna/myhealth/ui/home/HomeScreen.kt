@@ -111,7 +111,7 @@ fun HomeScreen(onOpenDiagnostics: () -> Unit, vm: HomeViewModel = viewModel()) {
             ) {
                 Banner(
                     title = "오늘 읽어 온 기록이 없어요",
-                    body = "삼성 헬스·Mi Fitness가 Health Connect로 데이터를 보내고 있는지 " +
+                    body = "삼성 헬스가 Health Connect로 데이터를 보내고 있는지 " +
                         "연결 진단에서 확인해 보세요.",
                     action = "연결 진단 열기" to onOpenDiagnostics,
                 )

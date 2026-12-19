@@ -39,8 +39,8 @@ class SummaryRulesTest {
         val yesterday = day.minusDays(1)
         val (ws, we) = SummaryRules.sleepWindow(day, zone)
         val spans = listOf(
-            SleepSpan(at(yesterday, 23, 30), at(day, 6, 30)), // 미밴드 7h
-            SleepSpan(at(yesterday, 23, 40), at(day, 6, 20)), // 삼성 헬스 중복
+            SleepSpan(at(yesterday, 23, 30), at(day, 6, 30)), // 삼성 헬스 7h
+            SleepSpan(at(yesterday, 23, 40), at(day, 6, 20)), // 다른 앱(예: OMRON)의 중복 기록
             SleepSpan(at(yesterday, 14), at(yesterday, 14, 30)), // 어제 낮잠: 범위 밖
         )
         val main = SummaryRules.pickMainSleep(spans, ws, we)!!

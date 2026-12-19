@@ -39,7 +39,7 @@ object SummaryRules {
     }
 
     /**
-     * 지난밤 주 수면을 고른다. 미밴드와 삼성 헬스가 같은 잠을 각각 기록할 수 있어
+     * 지난밤 주 수면을 고른다. 여러 앱이 같은 잠을 각각 기록할 수 있어
      * 합산하지 않고 가장 긴 수면 하나를 쓴다.
      */
     fun pickMainSleep(spans: List<SleepSpan>, windowStart: Instant, windowEnd: Instant): SleepSpan? =

@@ -48,7 +48,7 @@ enum class HealthMetric(val label: String, val recordType: KClass<out Record>) {
 
 /**
  * Health Connect 접근을 한곳에 모은 클래스.
- * 미밴드(Mi Fitness)와 삼성 헬스가 Health Connect로 보낸 데이터를 읽는다.
+ * 갤럭시 핏 → 삼성 헬스, OMRON connect 등이 Health Connect로 보낸 데이터를 읽는다.
  */
 class HealthConnectManager(private val context: Context) {
 

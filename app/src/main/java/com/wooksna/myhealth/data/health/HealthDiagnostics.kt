@@ -56,7 +56,7 @@ private fun Context.appLabel(packageName: String): String = try {
 
 /**
  * Health Connect에 실제로 어떤 데이터가 들어와 있는지 확인한다.
- * "기록 없음"이 앱 문제인지, 삼성 헬스·Mi Fitness가 Health Connect로 안 보내는 문제인지 가르는 용도.
+ * "기록 없음"이 앱 문제인지, 삼성 헬스가 Health Connect로 안 보내는 문제인지 가르는 용도.
  */
 suspend fun HealthConnectManager.diagnose(context: Context): HealthDiagnosis {
     val now = Instant.now()

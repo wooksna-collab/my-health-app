@@ -115,7 +115,7 @@ fun DiagnosticsScreen(onBack: () -> Unit) {
                 }
 
                 Text(
-                    "아래에 \"기록 0건\"이면 이 앱 문제가 아니라, 삼성 헬스·Mi Fitness가 아직 Health Connect로 " +
+                    "아래에 \"기록 0건\"이면 이 앱 문제가 아니라, 삼성 헬스가 아직 Health Connect로 " +
                         "데이터를 보내지 않는 상태입니다. 출처 앱 이름을 보면 어느 앱이 보내고 있는지 알 수 있어요.",
                     style = MaterialTheme.typography.bodyMedium,
                 )
