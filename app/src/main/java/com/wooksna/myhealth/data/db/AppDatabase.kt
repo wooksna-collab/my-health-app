@@ -1,6 +1,7 @@
 package com.wooksna.myhealth.data.db
 
 import android.content.Context
+import androidx.room.AutoMigration
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
@@ -11,12 +12,19 @@ import androidx.room.RoomDatabase
  * (테이블을 바꿀 때마다 version을 올리고 Migration을 작성할 것).
  */
 @Database(
-    entities = [DailySummaryEntity::class],
-    version = 1,
+    entities = [
+        DailySummaryEntity::class,
+        ActivityEntity::class,
+        ScheduleEntity::class,
+        WorkoutLogEntity::class,
+    ],
+    version = 2,
     exportSchema = true,
+    autoMigrations = [AutoMigration(from = 1, to = 2)],
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun dailySummaryDao(): DailySummaryDao
+    abstract fun coachDao(): CoachDao
 
     companion object {
         fun create(context: Context): AppDatabase =

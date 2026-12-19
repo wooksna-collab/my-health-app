@@ -14,8 +14,8 @@ android {
         // Health Connect 클라이언트는 API 26+ 지원. 갤럭시 최신 기종 기준으로 28 이상.
         minSdk = 28
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
     }
 
     buildTypes {
