@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 하트 모양 아이콘 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,76 L50.8,73.1 C39.4,62.8 32,56.1 32,47.8 C32,41 37.3,35.8 44,35.8 C47.8,35.8 51.4,37.6 54,40.4 C56.6,37.6 60.2,35.8 64,35.8 C70.7,35.8 76,41 76,47.8 C76,56.1 68.6,62.8 57.2,73.1 Z" />
+</vector>

@@ -1,0 +1,144 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "fee52f86424724ff59d1d1871307a3cc",
+    "entities": [
+      {
+        "tableName": "daily_summary",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`date` TEXT NOT NULL, `steps` INTEGER, `heartRateLatest` INTEGER, `heartRateLatestAt` INTEGER, `heartRateMin` INTEGER, `heartRateMax` INTEGER, `heartRateAvg` INTEGER, `restingHeartRate` INTEGER, `sleepStart` INTEGER, `sleepEnd` INTEGER, `sleepMinutes` INTEGER, `bpMorningSystolic` INTEGER, `bpMorningDiastolic` INTEGER, `bpMorningAt` INTEGER, `bpEveningSystolic` INTEGER, `bpEveningDiastolic` INTEGER, `bpEveningAt` INTEGER, `spo2Percent` REAL, `spo2At` INTEGER, `exerciseCount` INTEGER NOT NULL, `exerciseMinutes` INTEGER NOT NULL, `exerciseSummary` TEXT, `updatedAt` INTEGER NOT NULL, PRIMARY KEY(`date`))",
+        "fields": [
+          {
+            "fieldPath": "date",
+            "columnName": "date",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "steps",
+            "columnName": "steps",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "heartRateLatest",
+            "columnName": "heartRateLatest",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "heartRateLatestAt",
+            "columnName": "heartRateLatestAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "heartRateMin",
+            "columnName": "heartRateMin",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "heartRateMax",
+            "columnName": "heartRateMax",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "heartRateAvg",
+            "columnName": "heartRateAvg",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "restingHeartRate",
+            "columnName": "restingHeartRate",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sleepStart",
+            "columnName": "sleepStart",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sleepEnd",
+            "columnName": "sleepEnd",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sleepMinutes",
+            "columnName": "sleepMinutes",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "bpMorningSystolic",
+            "columnName": "bpMorningSystolic",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "bpMorningDiastolic",
+            "columnName": "bpMorningDiastolic",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "bpMorningAt",
+            "columnName": "bpMorningAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "bpEveningSystolic",
+            "columnName": "bpEveningSystolic",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "bpEveningDiastolic",
+            "columnName": "bpEveningDiastolic",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "bpEveningAt",
+            "columnName": "bpEveningAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "spo2Percent",
+            "columnName": "spo2Percent",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "spo2At",
+            "columnName": "spo2At",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "exerciseCount",
+            "columnName": "exerciseCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "exerciseMinutes",
+            "columnName": "exerciseMinutes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "exerciseSummary",
+            "columnName": "exerciseSummary",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "date"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'fee52f86424724ff59d1d1871307a3cc')"
+    ]
+  }
+}
