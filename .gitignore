@@ -1,0 +1,16 @@
+# Gradle / Android Studio
+.gradle/
+build/
+/captures
+.externalNativeBuild
+.cxx
+*.iml
+.idea/
+.DS_Store
+.kotlin/
+
+# 비밀값·로컬 설정 (API 키 등은 여기에만 두고 커밋하지 않음)
+local.properties
+secrets.properties
+*.keystore
+*.jks
