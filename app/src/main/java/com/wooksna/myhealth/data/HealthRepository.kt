@@ -10,6 +10,7 @@ import com.wooksna.myhealth.data.db.DailySummaryDao
 import com.wooksna.myhealth.data.db.DailySummaryEntity
 import com.wooksna.myhealth.data.health.HealthConnectManager
 import com.wooksna.myhealth.data.health.HealthMetric
+import com.wooksna.myhealth.data.health.describe
 import com.wooksna.myhealth.data.health.exerciseTypeName
 import kotlinx.coroutines.flow.Flow
 import java.time.Duration
@@ -47,7 +48,7 @@ class HealthRepository(
             if (!has(m)) null else try {
                 block()
             } catch (e: Exception) {
-                failures += m.label
+                failures += "${m.label} (${e.describe()})"
                 null
             }
 

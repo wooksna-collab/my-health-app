@@ -52,7 +52,7 @@ private fun Long.toTimeText(): String =
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen(vm: HomeViewModel = viewModel()) {
+fun HomeScreen(onOpenDiagnostics: () -> Unit, vm: HomeViewModel = viewModel()) {
     val context = LocalContext.current
     val state by vm.state.collectAsStateWithLifecycle()
     val summary by vm.summary.collectAsStateWithLifecycle()
@@ -106,6 +106,17 @@ fun HomeScreen(vm: HomeViewModel = viewModel()) {
                 onRequestPermissions = { permissionLauncher.launch(vm.readPermissions) },
             )
 
+            if (state.availability == HealthConnectAvailability.AVAILABLE &&
+                state.granted.isNotEmpty() && !state.loading && summary?.hasAnyValue() != true
+            ) {
+                Banner(
+                    title = "오늘 읽어 온 기록이 없어요",
+                    body = "삼성 헬스·Mi Fitness가 Health Connect로 데이터를 보내고 있는지 " +
+                        "연결 진단에서 확인해 보세요.",
+                    action = "연결 진단 열기" to onOpenDiagnostics,
+                )
+            }
+
             MetricCards(state = state, s = summary)
 
             Spacer(Modifier.height(4.dp))
@@ -120,6 +131,7 @@ fun HomeScreen(vm: HomeViewModel = viewModel()) {
                     Text("Health Connect 설정 열기 (권한·연결 앱 관리)")
                 }
             }
+            TextButton(onClick = onOpenDiagnostics) { Text("연결 진단 (어떤 데이터가 들어와 있는지 보기)") }
             Spacer(Modifier.height(16.dp))
         }
     }
@@ -238,6 +250,10 @@ private fun MetricCards(state: HomeUiState, s: DailySummaryEntity?) {
         sub = s?.exerciseSummary,
     )
 }
+
+private fun DailySummaryEntity.hasAnyValue(): Boolean =
+    listOf(steps, heartRateLatest, restingHeartRate, sleepMinutes, bpMorningSystolic,
+        bpEveningSystolic, spo2Percent).any { it != null } || exerciseCount > 0
 
 private fun bpText(sys: Int?, dia: Int?, at: Long?): String? =
     if (sys == null || dia == null) null

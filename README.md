@@ -52,6 +52,8 @@ Android Studio 메뉴 **Build → Generate App Bundles or APKs → Generate APKs
 3. 홈으로 돌아오면 오늘 수치가 보입니다. "기록 없음"이면 Mi Fitness·삼성 헬스에서 Health Connect 연결이 켜져 있는지,
    그 앱들이 최근에 동기화했는지 확인하세요.
 4. 나중에 권한을 바꾸려면 홈 아래쪽 **Health Connect 설정 열기**.
+5. 수치가 안 나오면 홈 아래쪽 **연결 진단**을 여세요. 항목별로 권한 여부, 최근 7일 기록 수, 어느 앱이 보낸 기록인지(출처)가 나옵니다.
+   기록이 0건이면 앱 문제가 아니라 삼성 헬스·Mi Fitness가 Health Connect로 아직 보내지 않는 상태입니다.
 
 알아 둘 점: 심전도(ECG)는 Health Connect로 넘어오지 않아 이 앱에서 볼 수 없습니다.
 
